@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Família</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rye&family=Alice:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'wood': '#654321',
+                        'leather': '#8B4513',
+                        'moss': '#556B2F',
+                        'parchment': '#F5F5DC',
+                        'dark-parchment': '#EDE6D3',
+                    },
+                    fontFamily: {
+                        'rye': ['Rye', 'serif'],
+                        'alice': ['Alice', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #EDE6D3; /* Darker parchment */
+            font-family: 'Alice', serif;
+        }
+        .medieval-card {
+            background: linear-gradient(145deg, #D2B48C, #F5DEB3);
+            border: 3px solid #654321;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+            border-radius: 12px;
+        }
+        .medieval-button {
+            background: linear-gradient(145deg, #556B2F, #6B8E23);
+            color: #F5F5DC;
+            border: 2px solid #8B4513;
+            font-family: 'Alice', serif;
+            transition: all 0.3s;
+            border-radius: 8px;
+        }
+        .medieval-button:hover {
+            background: linear-gradient(145deg, #6B8E23, #556B2F);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .title-font {
+            font-family: 'Rye', serif;
+        }
+    </style>
+</head>
+<body class="bg-dark-parchment min-h-screen p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="title-font text-5xl font-bold text-center text-wood mb-10 drop-shadow-lg">Quiz Família</h1>
+
+        <div class="medieval-card p-8 mb-8">
+            <h2 class="title-font text-3xl font-semibold text-moss mb-6">📜 Formulários</h2>
+            <button onclick="listarFormularios()" class="medieval-button px-6 py-3 text-lg">Listar Formulários</button>
+            <div id="formularios" class="mt-6 space-y-3"></div>
+        </div>
+
+        <div class="medieval-card p-8 mb-8">
+            <h2 class="title-font text-3xl font-semibold text-moss mb-6">✍️ Criar Formulário</h2>
+            <input type="text" id="titulo" placeholder="Título do Formulário" class="w-full p-3 border-2 border-leather rounded-lg mb-4 bg-parchment text-wood placeholder-wood/70">
+            <input type="text" id="alunoNome" placeholder="Nome do Aluno" class="w-full p-3 border-2 border-leather rounded-lg mb-4 bg-parchment text-wood placeholder-wood/70">
+            <button onclick="criarFormulario()" class="medieval-button px-6 py-3 text-lg">Criar</button>
+        </div>
+
+        <div class="medieval-card p-8 mb-8">
+            <h2 class="title-font text-3xl font-semibold text-moss mb-6">⚔️ Adicionar Questão</h2>
+            <select id="formularioSelect" class="w-full p-3 border-2 border-leather rounded-lg mb-4 bg-parchment text-wood"></select>
+            <input type="text" id="enunciado" placeholder="Enunciado" class="w-full p-3 border-2 border-leather rounded-lg mb-4 bg-parchment text-wood placeholder-wood/70">
+            <input type="text" id="altA" placeholder="Alternativa A" class="w-full p-3 border-2 border-leather rounded-lg mb-4 bg-parchment text-wood placeholder-wood/70">
+            <input type="text" id="altB" placeholder="Alternativa B" class="w-full p-3 border-2 border-leather rounded-lg mb-4 bg-parchment text-wood placeholder-wood/70">
+            <input type="text" id="altC" placeholder="Alternativa C" class="w-full p-3 border-2 border-leather rounded-lg mb-4 bg-parchment text-wood placeholder-wood/70">
+            <input type="text" id="altD" placeholder="Alternativa D" class="w-full p-3 border-2 border-leather rounded-lg mb-4 bg-parchment text-wood placeholder-wood/70">
+            <select id="correta" class="w-full p-3 border-2 border-leather rounded-lg mb-4 bg-parchment text-wood">
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+            <button onclick="adicionarQuestao()" class="medieval-button px-6 py-3 text-lg">Adicionar</button>
+        </div>
+
+        <div class="medieval-card p-8 mb-8">
+            <h2 class="title-font text-3xl font-semibold text-moss mb-6">🛡️ Fazer Quiz</h2>
+            <select id="quizSelect" class="w-full p-3 border-2 border-leather rounded-lg mb-4 bg-parchment text-wood"></select>
+            <button onclick="carregarQuestoes()" class="medieval-button px-6 py-3 text-lg mb-6">Carregar Questões</button>
+            <div id="questoes" class="space-y-6"></div>
+            <input type="text" id="visitanteNome" placeholder="Seu Nome" class="w-full p-3 border-2 border-leather rounded-lg mb-4 bg-parchment text-wood placeholder-wood/70">
+            <button onclick="submeterQuiz()" class="medieval-button px-6 py-3 text-lg">Submeter</button>
+        </div>
+
+        <div class="medieval-card p-8">
+            <h2 class="title-font text-3xl font-semibold text-moss mb-6">🏆 Ranking</h2>
+            <select id="rankingSelect" class="w-full p-3 border-2 border-leather rounded-lg mb-4 bg-parchment text-wood"></select>
+            <button onclick="verRanking()" class="medieval-button px-6 py-3 text-lg">Ver Ranking</button>
+            <div id="ranking" class="mt-6 space-y-3"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000';
+
+        async function listarFormularios() {
+            const res = await fetch(`${API_BASE}/formularios`);
+            const forms = await res.json();
+            const div = document.getElementById('formularios');
+            div.innerHTML = forms.map(f => `<p class="bg-parchment p-3 rounded-lg border-2 border-leather text-wood shadow-md">${f.id}: ${f.titulo} - ${f.aluno_nome}</p>`).join('');
+            updateSelects(forms);
+        }
+
+        function updateSelects(forms) {
+            const selects = ['formularioSelect', 'quizSelect', 'rankingSelect'];
+            selects.forEach(id => {
+                const sel = document.getElementById(id);
+                sel.innerHTML = forms.map(f => `<option value="${f.id}">${f.titulo}</option>`).join('');
+            });
+        }
+
+        async function criarFormulario() {
+            const titulo = document.getElementById('titulo').value;
+            const aluno_nome = document.getElementById('alunoNome').value;
+            await fetch(`${API_BASE}/formularios`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ titulo, aluno_nome })
+            });
+            listarFormularios();
+        }
+
+        async function adicionarQuestao() {
+            const formulario_id = document.getElementById('formularioSelect').value;
+            const enunciado = document.getElementById('enunciado').value;
+            const alternativa_a = document.getElementById('altA').value;
+            const alternativa_b = document.getElementById('altB').value;
+            const alternativa_c = document.getElementById('altC').value;
+            const alternativa_d = document.getElementById('altD').value;
+            const correta = document.getElementById('correta').value;
+            await fetch(`${API_BASE}/questoes`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ formulario_id, enunciado, alternativa_a, alternativa_b, alternativa_c, alternativa_d, correta })
+            });
+            alert('Questão adicionada!');
+        }
+
+        async function carregarQuestoes() {
+            const formulario_id = document.getElementById('quizSelect').value;
+            const res = await fetch(`${API_BASE}/formularios/${formulario_id}/questoes`);
+            const questoes = await res.json();
+            const div = document.getElementById('questoes');
+            div.innerHTML = questoes.map(q => `
+                <div class="bg-parchment p-6 rounded-lg border-2 border-leather shadow-lg">
+                    <p class="font-semibold text-wood mb-4 text-lg">${q.enunciado}</p>
+                    <label class="block mb-2 text-moss"><input type="radio" name="q${q.id}" value="A" class="mr-3 accent-moss"> ${q.alternativa_a}</label>
+                    <label class="block mb-2 text-moss"><input type="radio" name="q${q.id}" value="B" class="mr-3 accent-moss"> ${q.alternativa_b}</label>
+                    <label class="block mb-2 text-moss"><input type="radio" name="q${q.id}" value="C" class="mr-3 accent-moss"> ${q.alternativa_c}</label>
+                    <label class="block mb-2 text-moss"><input type="radio" name="q${q.id}" value="D" class="mr-3 accent-moss"> ${q.alternativa_d}</label>
+                </div>
+            `).join('');
+        }
+
+        async function submeterQuiz() {
+            const formulario_id = document.getElementById('quizSelect').value;
+            const visitante_nome = document.getElementById('visitanteNome').value;
+            const respostas = [];
+            document.querySelectorAll('input[type="radio"]:checked').forEach(radio => {
+                const questao_id = radio.name.replace('q', '');
+                respostas.push({ questao_id: parseInt(questao_id), escolha: radio.value });
+            });
+            await fetch(`${API_BASE}/tentativas`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ formulario_id, visitante_nome, respostas })
+            });
+            alert('Tentativa submetida!');
+        }
+
+        async function verRanking() {
+            const formulario_id = document.getElementById('rankingSelect').value;
+            const res = await fetch(`${API_BASE}/ranking/${formulario_id}`);
+            const ranking = await res.json();
+            const div = document.getElementById('ranking');
+            div.innerHTML = ranking.map(r => `<p class="bg-parchment p-3 rounded-lg border-2 border-leather text-wood shadow-md">${r.visitante_nome}: ${r.acertos} acertos</p>`).join('');
+        }
+
+        // Load forms on page load
+        window.onload = listarFormularios;
+    </script>
+</body>
+</html>

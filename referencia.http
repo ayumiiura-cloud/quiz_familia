@@ -1,0 +1,23 @@
+GET http://localhost:3000/formularios
+
+###
+
+GET http://localhost:3000/formularios/1/questoes
+
+###
+
+POST http://localhost:3000/submeter
+Content-Type: application/json
+
+{
+  "formulario_id": 1,
+  "nome_usuario": "Dev Senior",
+  "respostas": [
+    { "questao_id": 1, "opcao": "B" },
+    { "questao_id": 2, "opcao": "A" }
+  ]
+}
+
+###
+
+GET http://localhost:3000/ranking/1
